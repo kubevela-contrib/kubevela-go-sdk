@@ -19,11 +19,14 @@ import (
 // checks if the Placement type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &Placement{}
 
-// Placement struct for Placement
+// Placement Clusters that receive the objects that the crate marks `runtime`. Objects with no mark and definitions stay on the hub. Without `placement`, all objects install on the hub.
 type Placement struct {
-	AllowEmpty           *bool             `json:"allowEmpty,omitempty"`
+	// If true, the install succeeds when `clusterLabelSelector` matches no cluster. A name in `clusters` that is not a cluster always fails.
+	AllowEmpty *bool `json:"allowEmpty,omitempty"`
+	// Cluster labels to match. All labels must match. Do not set it together with `clusters`.
 	ClusterLabelSelector map[string]string `json:"clusterLabelSelector,omitempty"`
-	Clusters             []string          `json:"clusters,omitempty"`
+	// Names of the clusters, as `vela cluster list` shows them. `local` is the hub. Do not set it together with `clusterLabelSelector`.
+	Clusters []string `json:"clusters,omitempty"`
 }
 
 // NewPlacementWith instantiates a new Placement object
@@ -103,7 +106,7 @@ func (o *Placement) HasAllowEmpty() bool {
 }
 
 // SetAllowEmpty gets a reference to the given bool and assigns it to the allowEmpty field.
-// AllowEmpty:
+// AllowEmpty:  If true, the install succeeds when `clusterLabelSelector` matches no cluster. A name in `clusters` that is not a cluster always fails.
 func (o *Placement) SetAllowEmpty(v bool) *Placement {
 	o.AllowEmpty = &v
 	return o
@@ -137,7 +140,7 @@ func (o *Placement) HasClusterLabelSelector() bool {
 }
 
 // SetClusterLabelSelector gets a reference to the given map[string]string and assigns it to the clusterLabelSelector field.
-// ClusterLabelSelector:
+// ClusterLabelSelector:  Cluster labels to match. All labels must match. Do not set it together with `clusters`.
 func (o *Placement) SetClusterLabelSelector(v map[string]string) *Placement {
 	o.ClusterLabelSelector = v
 	return o
@@ -171,7 +174,7 @@ func (o *Placement) HasClusters() bool {
 }
 
 // SetClusters gets a reference to the given []string and assigns it to the clusters field.
-// Clusters:
+// Clusters:  Names of the clusters, as `vela cluster list` shows them. `local` is the hub. Do not set it together with `clusterLabelSelector`.
 func (o *Placement) SetClusters(v []string) *Placement {
 	o.Clusters = v
 	return o

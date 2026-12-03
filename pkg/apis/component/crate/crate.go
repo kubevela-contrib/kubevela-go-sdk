@@ -29,22 +29,12 @@ var _ utils.MappedNullable = &CrateSpec{}
 
 // CrateSpec struct for CrateSpec
 type CrateSpec struct {
-	// If false, the crate's auxiliary resources are not installed, only its definitions. Leaving it unset installs them.
-	Auxiliary *bool `json:"auxiliary,omitempty"`
 	// Crate name. It must match `crate` in the `_crate.cue` of the package. Defaults to the component name.
-	Crate           *string           `json:"crate"`
-	DeprecatedLines map[string]string `json:"deprecatedLines,omitempty"`
-	// The only API lines to install, by apiVersion, such as `[\"v2\"]`. A line named here still installs only if the crate enables it. Do not set it together with `skipLines`.
-	OnlyLines []string `json:"onlyLines,omitempty"`
-	// Values for the parameters the crate declares in `_crate.cue`. The crate's `enabled` conditions read them.
-	Parameters map[string]interface{} `json:"parameters,omitempty"`
-	Placement  *Placement             `json:"placement,omitempty"`
+	Crate     *string    `json:"crate"`
+	Placement *Placement `json:"placement,omitempty"`
 	// Name of a crate registry added with `vela crate registry add`. Empty selects the only configured registry, or the one named `catalog` when several exist.
-	Registry        *string          `json:"registry"`
-	RuntimeClusters *RuntimeClusters `json:"runtimeClusters,omitempty"`
-	// API lines to leave out, by apiVersion. Every other line is left to the crate. Do not set it together with `onlyLines`.
-	SkipLines []string `json:"skipLines,omitempty"`
-	// Package version, which is the tag that `vela crate publish` writes from the `version` field of `_crate.cue`, or a semver range such as `~1.2.0` that selects the highest matching published version, checked again at most every 10 minutes. Empty selects the highest published version when the workflow of the Application runs. This is not the API line (`v1`, `v2`).
+	Registry *string `json:"registry"`
+	// Package version, which is the OCI tag that `vela crate publish` writes from the `version` field of `_crate.cue`. Empty selects the highest published semver tag when the workflow of the Application runs. This is not the API line (`v1`, `v2`).
 	Version *string `json:"version"`
 }
 
@@ -115,11 +105,6 @@ func (o *CrateComponent) Validate() error {
 			return err
 		}
 	}
-	if o.Properties.RuntimeClusters != nil {
-		if err := o.Properties.RuntimeClusters.Validate(); err != nil {
-			return err
-		}
-	}
 
 	for i, v := range o.Base.Traits {
 		if err := v.Validate(); err != nil {
@@ -127,40 +112,6 @@ func (o *CrateComponent) Validate() error {
 		}
 	}
 	return nil
-}
-
-// GetAuxiliary returns the Auxiliary field value if set, zero value otherwise.
-func (o *CrateComponent) GetAuxiliary() bool {
-	if o == nil || utils.IsNil(o.Properties.Auxiliary) {
-		var ret bool
-		return ret
-	}
-	return *o.Properties.Auxiliary
-}
-
-// GetAuxiliaryOk returns a tuple with the Auxiliary field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrateComponent) GetAuxiliaryOk() (*bool, bool) {
-	if o == nil || utils.IsNil(o.Properties.Auxiliary) {
-		return nil, false
-	}
-	return o.Properties.Auxiliary, true
-}
-
-// HasAuxiliary returns a boolean if a field has been set.
-func (o *CrateComponent) HasAuxiliary() bool {
-	if o != nil && !utils.IsNil(o.Properties.Auxiliary) {
-		return true
-	}
-
-	return false
-}
-
-// SetAuxiliary gets a reference to the given bool and assigns it to the auxiliary field.
-// Auxiliary:  If false, the crate's auxiliary resources are not installed, only its definitions. Leaving it unset installs them.
-func (o *CrateComponent) SetAuxiliary(v bool) *CrateComponent {
-	o.Properties.Auxiliary = &v
-	return o
 }
 
 // GetCrate returns the Crate field value
@@ -185,108 +136,6 @@ func (o *CrateComponent) GetCrateOk() (*string, bool) {
 // SetCrate sets field value
 func (o *CrateComponent) SetCrate(v string) *CrateComponent {
 	o.Properties.Crate = &v
-	return o
-}
-
-// GetDeprecatedLines returns the DeprecatedLines field value if set, zero value otherwise.
-func (o *CrateComponent) GetDeprecatedLines() map[string]string {
-	if o == nil || utils.IsNil(o.Properties.DeprecatedLines) {
-		var ret map[string]string
-		return ret
-	}
-	return o.Properties.DeprecatedLines
-}
-
-// GetDeprecatedLinesOk returns a tuple with the DeprecatedLines field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrateComponent) GetDeprecatedLinesOk() (map[string]string, bool) {
-	if o == nil || utils.IsNil(o.Properties.DeprecatedLines) {
-		return nil, false
-	}
-	return o.Properties.DeprecatedLines, true
-}
-
-// HasDeprecatedLines returns a boolean if a field has been set.
-func (o *CrateComponent) HasDeprecatedLines() bool {
-	if o != nil && !utils.IsNil(o.Properties.DeprecatedLines) {
-		return true
-	}
-
-	return false
-}
-
-// SetDeprecatedLines gets a reference to the given map[string]string and assigns it to the deprecatedLines field.
-// DeprecatedLines:
-func (o *CrateComponent) SetDeprecatedLines(v map[string]string) *CrateComponent {
-	o.Properties.DeprecatedLines = v
-	return o
-}
-
-// GetOnlyLines returns the OnlyLines field value if set, zero value otherwise.
-func (o *CrateComponent) GetOnlyLines() []string {
-	if o == nil || utils.IsNil(o.Properties.OnlyLines) {
-		var ret []string
-		return ret
-	}
-	return o.Properties.OnlyLines
-}
-
-// GetOnlyLinesOk returns a tuple with the OnlyLines field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrateComponent) GetOnlyLinesOk() ([]string, bool) {
-	if o == nil || utils.IsNil(o.Properties.OnlyLines) {
-		return nil, false
-	}
-	return o.Properties.OnlyLines, true
-}
-
-// HasOnlyLines returns a boolean if a field has been set.
-func (o *CrateComponent) HasOnlyLines() bool {
-	if o != nil && !utils.IsNil(o.Properties.OnlyLines) {
-		return true
-	}
-
-	return false
-}
-
-// SetOnlyLines gets a reference to the given []string and assigns it to the onlyLines field.
-// OnlyLines:  The only API lines to install, by apiVersion, such as `[\"v2\"]`. A line named here still installs only if the crate enables it. Do not set it together with `skipLines`.
-func (o *CrateComponent) SetOnlyLines(v []string) *CrateComponent {
-	o.Properties.OnlyLines = v
-	return o
-}
-
-// GetParameters returns the Parameters field value if set, zero value otherwise.
-func (o *CrateComponent) GetParameters() map[string]interface{} {
-	if o == nil || utils.IsNil(o.Properties.Parameters) {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Properties.Parameters
-}
-
-// GetParametersOk returns a tuple with the Parameters field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrateComponent) GetParametersOk() (map[string]interface{}, bool) {
-	if o == nil || utils.IsNil(o.Properties.Parameters) {
-		return map[string]interface{}{}, false
-	}
-	return o.Properties.Parameters, true
-}
-
-// HasParameters returns a boolean if a field has been set.
-func (o *CrateComponent) HasParameters() bool {
-	if o != nil && !utils.IsNil(o.Properties.Parameters) {
-		return true
-	}
-
-	return false
-}
-
-// SetParameters gets a reference to the given map[string]interface{} and assigns it to the parameters field.
-// Parameters:  Values for the parameters the crate declares in `_crate.cue`. The crate's `enabled` conditions read them.
-func (o *CrateComponent) SetParameters(v map[string]interface{}) *CrateComponent {
-	o.Properties.Parameters = v
 	return o
 }
 
@@ -349,74 +198,6 @@ func (o *CrateComponent) SetRegistry(v string) *CrateComponent {
 	return o
 }
 
-// GetRuntimeClusters returns the RuntimeClusters field value if set, zero value otherwise.
-func (o *CrateComponent) GetRuntimeClusters() RuntimeClusters {
-	if o == nil || utils.IsNil(o.Properties.RuntimeClusters) {
-		var ret RuntimeClusters
-		return ret
-	}
-	return *o.Properties.RuntimeClusters
-}
-
-// GetRuntimeClustersOk returns a tuple with the RuntimeClusters field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrateComponent) GetRuntimeClustersOk() (*RuntimeClusters, bool) {
-	if o == nil || utils.IsNil(o.Properties.RuntimeClusters) {
-		return nil, false
-	}
-	return o.Properties.RuntimeClusters, true
-}
-
-// HasRuntimeClusters returns a boolean if a field has been set.
-func (o *CrateComponent) HasRuntimeClusters() bool {
-	if o != nil && !utils.IsNil(o.Properties.RuntimeClusters) {
-		return true
-	}
-
-	return false
-}
-
-// SetRuntimeClusters gets a reference to the given RuntimeClusters and assigns it to the runtimeClusters field.
-// RuntimeClusters:
-func (o *CrateComponent) SetRuntimeClusters(v RuntimeClusters) *CrateComponent {
-	o.Properties.RuntimeClusters = &v
-	return o
-}
-
-// GetSkipLines returns the SkipLines field value if set, zero value otherwise.
-func (o *CrateComponent) GetSkipLines() []string {
-	if o == nil || utils.IsNil(o.Properties.SkipLines) {
-		var ret []string
-		return ret
-	}
-	return o.Properties.SkipLines
-}
-
-// GetSkipLinesOk returns a tuple with the SkipLines field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrateComponent) GetSkipLinesOk() ([]string, bool) {
-	if o == nil || utils.IsNil(o.Properties.SkipLines) {
-		return nil, false
-	}
-	return o.Properties.SkipLines, true
-}
-
-// HasSkipLines returns a boolean if a field has been set.
-func (o *CrateComponent) HasSkipLines() bool {
-	if o != nil && !utils.IsNil(o.Properties.SkipLines) {
-		return true
-	}
-
-	return false
-}
-
-// SetSkipLines gets a reference to the given []string and assigns it to the skipLines field.
-// SkipLines:  API lines to leave out, by apiVersion. Every other line is left to the crate. Do not set it together with `onlyLines`.
-func (o *CrateComponent) SetSkipLines(v []string) *CrateComponent {
-	o.Properties.SkipLines = v
-	return o
-}
-
 // GetVersion returns the Version field value
 func (o *CrateComponent) GetVersion() string {
 	if o == nil {
@@ -452,29 +233,11 @@ func (o CrateSpec) MarshalJSON() ([]byte, error) {
 
 func (o CrateSpec) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !utils.IsNil(o.Auxiliary) {
-		toSerialize["auxiliary"] = o.Auxiliary
-	}
 	toSerialize["crate"] = o.Crate
-	if !utils.IsNil(o.DeprecatedLines) {
-		toSerialize["deprecatedLines"] = o.DeprecatedLines
-	}
-	if !utils.IsNil(o.OnlyLines) {
-		toSerialize["onlyLines"] = o.OnlyLines
-	}
-	if !utils.IsNil(o.Parameters) {
-		toSerialize["parameters"] = o.Parameters
-	}
 	if !utils.IsNil(o.Placement) {
 		toSerialize["placement"] = o.Placement
 	}
 	toSerialize["registry"] = o.Registry
-	if !utils.IsNil(o.RuntimeClusters) {
-		toSerialize["runtimeClusters"] = o.RuntimeClusters
-	}
-	if !utils.IsNil(o.SkipLines) {
-		toSerialize["skipLines"] = o.SkipLines
-	}
 	toSerialize["version"] = o.Version
 	return toSerialize, nil
 }
