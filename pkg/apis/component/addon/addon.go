@@ -29,6 +29,8 @@ var _ utils.MappedNullable = &AddonSpec{}
 
 // AddonSpec struct for AddonSpec
 type AddonSpec struct {
+	// Breaking upgrade boundaries, named in the addon's upgrade rules, that this upgrade may cross.
+	Acknowledge []string `json:"acknowledge,omitempty"`
 	// Addon name. Defaults to the component name.
 	Addon     *string    `json:"addon"`
 	Placement *Placement `json:"placement,omitempty"`
@@ -126,6 +128,40 @@ func (o *AddonComponent) Validate() error {
 		}
 	}
 	return nil
+}
+
+// GetAcknowledge returns the Acknowledge field value if set, zero value otherwise.
+func (o *AddonComponent) GetAcknowledge() []string {
+	if o == nil || utils.IsNil(o.Properties.Acknowledge) {
+		var ret []string
+		return ret
+	}
+	return o.Properties.Acknowledge
+}
+
+// GetAcknowledgeOk returns a tuple with the Acknowledge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AddonComponent) GetAcknowledgeOk() ([]string, bool) {
+	if o == nil || utils.IsNil(o.Properties.Acknowledge) {
+		return nil, false
+	}
+	return o.Properties.Acknowledge, true
+}
+
+// HasAcknowledge returns a boolean if a field has been set.
+func (o *AddonComponent) HasAcknowledge() bool {
+	if o != nil && !utils.IsNil(o.Properties.Acknowledge) {
+		return true
+	}
+
+	return false
+}
+
+// SetAcknowledge gets a reference to the given []string and assigns it to the acknowledge field.
+// Acknowledge:  Breaking upgrade boundaries, named in the addon's upgrade rules, that this upgrade may cross.
+func (o *AddonComponent) SetAcknowledge(v []string) *AddonComponent {
+	o.Properties.Acknowledge = v
+	return o
 }
 
 // GetAddon returns the Addon field value
@@ -297,6 +333,9 @@ func (o AddonSpec) MarshalJSON() ([]byte, error) {
 
 func (o AddonSpec) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !utils.IsNil(o.Acknowledge) {
+		toSerialize["acknowledge"] = o.Acknowledge
+	}
 	toSerialize["addon"] = o.Addon
 	if !utils.IsNil(o.Placement) {
 		toSerialize["placement"] = o.Placement

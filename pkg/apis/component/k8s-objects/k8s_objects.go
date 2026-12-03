@@ -29,6 +29,7 @@ var _ utils.MappedNullable = &K8sObjectsSpec{}
 
 // K8sObjectsSpec struct for K8sObjectsSpec
 type K8sObjectsSpec struct {
+	Kstatus *Kstatus                 `json:"kstatus,omitempty"`
 	Objects []map[string]interface{} `json:"objects"`
 }
 
@@ -82,6 +83,11 @@ func (o *K8sObjectsComponent) Validate() error {
 		return errors.New("Objects in K8sObjectsSpec must be set")
 	}
 	// validate all nested properties
+	if o.Properties.Kstatus != nil {
+		if err := o.Properties.Kstatus.Validate(); err != nil {
+			return err
+		}
+	}
 
 	for i, v := range o.Base.Traits {
 		if err := v.Validate(); err != nil {
@@ -89,6 +95,40 @@ func (o *K8sObjectsComponent) Validate() error {
 		}
 	}
 	return nil
+}
+
+// GetKstatus returns the Kstatus field value if set, zero value otherwise.
+func (o *K8sObjectsComponent) GetKstatus() Kstatus {
+	if o == nil || utils.IsNil(o.Properties.Kstatus) {
+		var ret Kstatus
+		return ret
+	}
+	return *o.Properties.Kstatus
+}
+
+// GetKstatusOk returns a tuple with the Kstatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *K8sObjectsComponent) GetKstatusOk() (*Kstatus, bool) {
+	if o == nil || utils.IsNil(o.Properties.Kstatus) {
+		return nil, false
+	}
+	return o.Properties.Kstatus, true
+}
+
+// HasKstatus returns a boolean if a field has been set.
+func (o *K8sObjectsComponent) HasKstatus() bool {
+	if o != nil && !utils.IsNil(o.Properties.Kstatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetKstatus gets a reference to the given Kstatus and assigns it to the kstatus field.
+// Kstatus:
+func (o *K8sObjectsComponent) SetKstatus(v Kstatus) *K8sObjectsComponent {
+	o.Properties.Kstatus = &v
+	return o
 }
 
 // GetObjects returns the Objects field value
@@ -126,6 +166,9 @@ func (o K8sObjectsSpec) MarshalJSON() ([]byte, error) {
 
 func (o K8sObjectsSpec) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !utils.IsNil(o.Kstatus) {
+		toSerialize["kstatus"] = o.Kstatus
+	}
 	toSerialize["objects"] = o.Objects
 	return toSerialize, nil
 }
