@@ -28,7 +28,7 @@ type Ports struct {
 	Name *string `json:"name,omitempty"`
 	// Number of port to expose on the pod's IP address
 	Port *int32 `json:"port"`
-	// Protocol for port. Must be UDP, TCP, or SCTP
+	// Protocol for port. Must be UDP, TCP, or SCTP +ui:advanced
 	Protocol *string `json:"protocol"`
 }
 

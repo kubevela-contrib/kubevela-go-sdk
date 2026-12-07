@@ -30,7 +30,7 @@ var _ utils.MappedNullable = &StatefulsetSpec{}
 // StatefulsetSpec struct for StatefulsetSpec
 type StatefulsetSpec struct {
 	AddRevisionLabel *bool `json:"addRevisionLabel"`
-	// Specify the annotations in the workload
+	// Specify the annotations in the workload +ui:advanced
 	Annotations map[string]string `json:"annotations,omitempty"`
 	// Arguments to the entrypoint
 	Args []string `json:"args,omitempty"`
@@ -41,15 +41,15 @@ type StatefulsetSpec struct {
 	// Define arguments by using environment variables
 	Env        []Env   `json:"env,omitempty"`
 	ExposeType *string `json:"exposeType"`
-	// Specify the hostAliases to add
+	// Specify the hostAliases to add +ui:advanced
 	HostAliases []HostAliases `json:"hostAliases,omitempty"`
 	// Which image would you like to use for your service +short=i
 	Image *string `json:"image"`
-	// Specify image pull policy for your service
+	// Specify image pull policy for your service +ui:advanced
 	ImagePullPolicy *string `json:"imagePullPolicy,omitempty"`
-	// Specify image pull secrets for your service
+	// Specify image pull secrets for your service +ui:advanced
 	ImagePullSecrets []string `json:"imagePullSecrets,omitempty"`
-	// Specify the labels in the workload
+	// Specify the labels in the workload +ui:advanced
 	Labels        map[string]string `json:"labels,omitempty"`
 	LivenessProbe *HealthProbe      `json:"livenessProbe,omitempty"`
 	// Specifies the attributes of the memory resource required for the container.
@@ -59,7 +59,7 @@ type StatefulsetSpec struct {
 	Ports          []Ports       `json:"ports,omitempty"`
 	ReadinessProbe *HealthProbe  `json:"readinessProbe,omitempty"`
 	VolumeMounts   *VolumeMounts `json:"volumeMounts,omitempty"`
-	// Deprecated field, use volumeMounts instead.
+	// Deprecated field, use volumeMounts instead. +ui:advanced
 	Volumes []Volumes `json:"volumes,omitempty"`
 }
 
@@ -202,7 +202,7 @@ func (o *StatefulsetComponent) HasAnnotations() bool {
 }
 
 // SetAnnotations gets a reference to the given map[string]string and assigns it to the annotations field.
-// Annotations:  Specify the annotations in the workload
+// Annotations:  Specify the annotations in the workload +ui:advanced
 func (o *StatefulsetComponent) SetAnnotations(v map[string]string) *StatefulsetComponent {
 	o.Properties.Annotations = v
 	return o
@@ -397,7 +397,7 @@ func (o *StatefulsetComponent) HasHostAliases() bool {
 }
 
 // SetHostAliases gets a reference to the given []HostAliases and assigns it to the hostAliases field.
-// HostAliases:  Specify the hostAliases to add
+// HostAliases:  Specify the hostAliases to add +ui:advanced
 func (o *StatefulsetComponent) SetHostAliases(v []HostAliases) *StatefulsetComponent {
 	o.Properties.HostAliases = v
 	return o
@@ -456,7 +456,7 @@ func (o *StatefulsetComponent) HasImagePullPolicy() bool {
 }
 
 // SetImagePullPolicy gets a reference to the given string and assigns it to the imagePullPolicy field.
-// ImagePullPolicy:  Specify image pull policy for your service
+// ImagePullPolicy:  Specify image pull policy for your service +ui:advanced
 func (o *StatefulsetComponent) SetImagePullPolicy(v string) *StatefulsetComponent {
 	o.Properties.ImagePullPolicy = &v
 	return o
@@ -490,7 +490,7 @@ func (o *StatefulsetComponent) HasImagePullSecrets() bool {
 }
 
 // SetImagePullSecrets gets a reference to the given []string and assigns it to the imagePullSecrets field.
-// ImagePullSecrets:  Specify image pull secrets for your service
+// ImagePullSecrets:  Specify image pull secrets for your service +ui:advanced
 func (o *StatefulsetComponent) SetImagePullSecrets(v []string) *StatefulsetComponent {
 	o.Properties.ImagePullSecrets = v
 	return o
@@ -524,7 +524,7 @@ func (o *StatefulsetComponent) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given map[string]string and assigns it to the labels field.
-// Labels:  Specify the labels in the workload
+// Labels:  Specify the labels in the workload +ui:advanced
 func (o *StatefulsetComponent) SetLabels(v map[string]string) *StatefulsetComponent {
 	o.Properties.Labels = v
 	return o
@@ -762,7 +762,7 @@ func (o *StatefulsetComponent) HasVolumes() bool {
 }
 
 // SetVolumes gets a reference to the given []Volumes and assigns it to the volumes field.
-// Volumes:  Deprecated field, use volumeMounts instead.
+// Volumes:  Deprecated field, use volumeMounts instead. +ui:advanced
 func (o *StatefulsetComponent) SetVolumes(v []Volumes) *StatefulsetComponent {
 	o.Properties.Volumes = v
 	return o

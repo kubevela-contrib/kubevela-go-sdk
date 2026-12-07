@@ -35,11 +35,11 @@ type BuildPushImageSpec struct {
 	Dockerfile *string `json:"dockerfile"`
 	// Specify the image
 	Image *string `json:"image"`
-	// Specify the kaniko executor image, default to ghcr.io/osscontainertools/kaniko:v1.29.1@sha256:e7cba1f7e70c01c8ee1cbe622d07990c04dea550430c4c81319d26679226cd37
+	// Specify the kaniko executor image, default to ghcr.io/osscontainertools/kaniko:v1.29.1@sha256:e7cba1f7e70c01c8ee1cbe622d07990c04dea550430c4c81319d26679226cd37 +ui:advanced
 	KanikoExecutor *string `json:"kanikoExecutor"`
-	// Specify the platform to build
+	// Specify the platform to build +ui:advanced
 	Platform *string `json:"platform,omitempty"`
-	// Specify the verbosity level
+	// Specify the verbosity level +ui:advanced
 	Verbosity *string `json:"verbosity"`
 }
 
@@ -324,7 +324,7 @@ func (o *BuildPushImageWorkflowStep) HasPlatform() bool {
 }
 
 // SetPlatform gets a reference to the given string and assigns it to the platform field.
-// Platform:  Specify the platform to build
+// Platform:  Specify the platform to build +ui:advanced
 func (o *BuildPushImageWorkflowStep) SetPlatform(v string) *BuildPushImageWorkflowStep {
 	o.Properties.Platform = &v
 	return o

@@ -29,9 +29,9 @@ var _ utils.MappedNullable = &ExportServiceSpec{}
 type ExportServiceSpec struct {
 	// Specify the ip to be export
 	Ip *string `json:"ip"`
-	// Specify the name of the export destination
+	// Specify the name of the export destination +ui:advanced
 	Name *string `json:"name,omitempty"`
-	// Specify the namespace of the export destination
+	// Specify the namespace of the export destination +ui:advanced
 	Namespace *string `json:"namespace,omitempty"`
 	// Specify the port to be used in service
 	Port *int32 `json:"port"`
@@ -155,7 +155,7 @@ func (o *ExportServiceWorkflowStep) HasName() bool {
 }
 
 // SetName gets a reference to the given string and assigns it to the name field.
-// Name:  Specify the name of the export destination
+// Name:  Specify the name of the export destination +ui:advanced
 func (o *ExportServiceWorkflowStep) SetName(v string) *ExportServiceWorkflowStep {
 	o.Properties.Name = &v
 	return o
@@ -189,7 +189,7 @@ func (o *ExportServiceWorkflowStep) HasNamespace() bool {
 }
 
 // SetNamespace gets a reference to the given string and assigns it to the namespace field.
-// Namespace:  Specify the namespace of the export destination
+// Namespace:  Specify the namespace of the export destination +ui:advanced
 func (o *ExportServiceWorkflowStep) SetNamespace(v string) *ExportServiceWorkflowStep {
 	o.Properties.Namespace = &v
 	return o

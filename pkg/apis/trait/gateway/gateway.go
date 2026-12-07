@@ -27,25 +27,25 @@ var _ utils.MappedNullable = &GatewaySpec{}
 
 // GatewaySpec struct for GatewaySpec
 type GatewaySpec struct {
-	// Specify the annotations to be added to the ingress
+	// Specify the annotations to be added to the ingress +ui:advanced
 	Annotations map[string]string `json:"annotations,omitempty"`
 	// Specify the class of ingress to use
 	Class *string `json:"class"`
-	// Set ingress class in '.spec.ingressClassName' instead of 'kubernetes.io/ingress.class' annotation.
+	// Set ingress class in '.spec.ingressClassName' instead of 'kubernetes.io/ingress.class' annotation. +ui:advanced
 	ClassInSpec *bool `json:"classInSpec"`
 	// Specify the domain you want to expose
 	Domain *string `json:"domain,omitempty"`
-	// If specified, use an existing Service rather than creating one
+	// If specified, use an existing Service rather than creating one +ui:advanced
 	ExistingServiceName *string `json:"existingServiceName,omitempty"`
-	// Specify the host of the ingress gateway, which is used to generate the endpoints when the host is empty.
+	// Specify the host of the ingress gateway, which is used to generate the endpoints when the host is empty. +ui:advanced
 	GatewayHost *string `json:"gatewayHost,omitempty"`
 	// Specify the mapping relationship between the http path and the workload port
 	Http map[string]int32 `json:"http"`
-	// Specify the labels to be added to the ingress
+	// Specify the labels to be added to the ingress +ui:advanced
 	Labels map[string]string `json:"labels,omitempty"`
-	// Specify a unique name for this gateway, required to support multiple gateway traits on a component
+	// Specify a unique name for this gateway, required to support multiple gateway traits on a component +ui:advanced
 	Name *string `json:"name,omitempty"`
-	// Specify a pathType for the ingress rules, defaults to \"ImplementationSpecific\"
+	// Specify a pathType for the ingress rules, defaults to \"ImplementationSpecific\" +ui:advanced
 	PathType *string `json:"pathType"`
 	// Specify the secret name you want to quote to use tls.
 	SecretName *string `json:"secretName,omitempty"`
@@ -150,7 +150,7 @@ func (o *GatewayTrait) HasAnnotations() bool {
 }
 
 // SetAnnotations gets a reference to the given map[string]string and assigns it to the annotations field.
-// Annotations:  Specify the annotations to be added to the ingress
+// Annotations:  Specify the annotations to be added to the ingress +ui:advanced
 func (o *GatewayTrait) SetAnnotations(v map[string]string) *GatewayTrait {
 	o.Properties.Annotations = v
 	return o
@@ -268,7 +268,7 @@ func (o *GatewayTrait) HasExistingServiceName() bool {
 }
 
 // SetExistingServiceName gets a reference to the given string and assigns it to the existingServiceName field.
-// ExistingServiceName:  If specified, use an existing Service rather than creating one
+// ExistingServiceName:  If specified, use an existing Service rather than creating one +ui:advanced
 func (o *GatewayTrait) SetExistingServiceName(v string) *GatewayTrait {
 	o.Properties.ExistingServiceName = &v
 	return o
@@ -302,7 +302,7 @@ func (o *GatewayTrait) HasGatewayHost() bool {
 }
 
 // SetGatewayHost gets a reference to the given string and assigns it to the gatewayHost field.
-// GatewayHost:  Specify the host of the ingress gateway, which is used to generate the endpoints when the host is empty.
+// GatewayHost:  Specify the host of the ingress gateway, which is used to generate the endpoints when the host is empty. +ui:advanced
 func (o *GatewayTrait) SetGatewayHost(v string) *GatewayTrait {
 	o.Properties.GatewayHost = &v
 	return o
@@ -361,7 +361,7 @@ func (o *GatewayTrait) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given map[string]string and assigns it to the labels field.
-// Labels:  Specify the labels to be added to the ingress
+// Labels:  Specify the labels to be added to the ingress +ui:advanced
 func (o *GatewayTrait) SetLabels(v map[string]string) *GatewayTrait {
 	o.Properties.Labels = v
 	return o
@@ -395,7 +395,7 @@ func (o *GatewayTrait) HasName() bool {
 }
 
 // SetName gets a reference to the given string and assigns it to the name field.
-// Name:  Specify a unique name for this gateway, required to support multiple gateway traits on a component
+// Name:  Specify a unique name for this gateway, required to support multiple gateway traits on a component +ui:advanced
 func (o *GatewayTrait) SetName(v string) *GatewayTrait {
 	o.Properties.Name = &v
 	return o

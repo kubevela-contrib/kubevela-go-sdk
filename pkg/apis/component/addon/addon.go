@@ -29,7 +29,7 @@ var _ utils.MappedNullable = &AddonSpec{}
 
 // AddonSpec struct for AddonSpec
 type AddonSpec struct {
-	// Breaking upgrade boundaries, named in the addon's upgrade rules, that this upgrade may cross.
+	// Breaking upgrade boundaries, named in the addon's upgrade rules, that this upgrade may cross. +ui:advanced
 	Acknowledge []string `json:"acknowledge,omitempty"`
 	// Addon name. Defaults to the component name.
 	Addon     *string    `json:"addon"`
@@ -38,7 +38,7 @@ type AddonSpec struct {
 	Properties map[string]interface{} `json:"properties"`
 	// Name of an addon registry added with `vela addon registry add`. Empty searches the configured registries.
 	Registry *string `json:"registry"`
-	// If true, skip the check of the KubeVela and Kubernetes versions that the addon requires.
+	// If true, skip the check of the KubeVela and Kubernetes versions that the addon requires. +ui:advanced
 	SkipVersionValidation *bool `json:"skipVersionValidation"`
 	// Exact addon version. Empty selects the latest stable version.
 	Version *string `json:"version"`
@@ -158,7 +158,7 @@ func (o *AddonComponent) HasAcknowledge() bool {
 }
 
 // SetAcknowledge gets a reference to the given []string and assigns it to the acknowledge field.
-// Acknowledge:  Breaking upgrade boundaries, named in the addon's upgrade rules, that this upgrade may cross.
+// Acknowledge:  Breaking upgrade boundaries, named in the addon's upgrade rules, that this upgrade may cross. +ui:advanced
 func (o *AddonComponent) SetAcknowledge(v []string) *AddonComponent {
 	o.Properties.Acknowledge = v
 	return o

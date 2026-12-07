@@ -29,12 +29,12 @@ var _ utils.MappedNullable = &CrateSpec{}
 
 // CrateSpec struct for CrateSpec
 type CrateSpec struct {
-	// If false, the crate's auxiliary resources are not installed, only its definitions. Leaving it unset installs them.
+	// If false, the crate's auxiliary resources are not installed, only its definitions. Leaving it unset installs them. +ui:advanced
 	Auxiliary *bool `json:"auxiliary,omitempty"`
 	// Crate name. It must match `crate` in the `_crate.cue` of the package. Defaults to the component name.
 	Crate           *string           `json:"crate"`
 	DeprecatedLines map[string]string `json:"deprecatedLines,omitempty"`
-	// The only API lines to install, by apiVersion, such as `[\"v2\"]`. A line named here still installs only if the crate enables it. Do not set it together with `skipLines`.
+	// The only API lines to install, by apiVersion, such as `[\"v2\"]`. A line named here still installs only if the crate enables it. Do not set it together with `skipLines`. +ui:advanced
 	OnlyLines []string `json:"onlyLines,omitempty"`
 	// Values for the parameters the crate declares in `_crate.cue`. The crate's `enabled` conditions read them.
 	Parameters map[string]interface{} `json:"parameters,omitempty"`
@@ -42,7 +42,7 @@ type CrateSpec struct {
 	// Name of a crate registry added with `vela crate registry add`. Empty selects the only configured registry, or the one named `catalog` when several exist.
 	Registry        *string          `json:"registry"`
 	RuntimeClusters *RuntimeClusters `json:"runtimeClusters,omitempty"`
-	// API lines to leave out, by apiVersion. Every other line is left to the crate. Do not set it together with `onlyLines`.
+	// API lines to leave out, by apiVersion. Every other line is left to the crate. Do not set it together with `onlyLines`. +ui:advanced
 	SkipLines []string `json:"skipLines,omitempty"`
 	// Package version, which is the tag that `vela crate publish` writes from the `version` field of `_crate.cue`, or a semver range such as `~1.2.0` that selects the highest matching published version, checked again at most every 10 minutes. Empty selects the highest published version when the workflow of the Application runs. This is not the API line (`v1`, `v2`).
 	Version *string `json:"version"`
@@ -157,7 +157,7 @@ func (o *CrateComponent) HasAuxiliary() bool {
 }
 
 // SetAuxiliary gets a reference to the given bool and assigns it to the auxiliary field.
-// Auxiliary:  If false, the crate's auxiliary resources are not installed, only its definitions. Leaving it unset installs them.
+// Auxiliary:  If false, the crate's auxiliary resources are not installed, only its definitions. Leaving it unset installs them. +ui:advanced
 func (o *CrateComponent) SetAuxiliary(v bool) *CrateComponent {
 	o.Properties.Auxiliary = &v
 	return o
@@ -250,7 +250,7 @@ func (o *CrateComponent) HasOnlyLines() bool {
 }
 
 // SetOnlyLines gets a reference to the given []string and assigns it to the onlyLines field.
-// OnlyLines:  The only API lines to install, by apiVersion, such as `[\"v2\"]`. A line named here still installs only if the crate enables it. Do not set it together with `skipLines`.
+// OnlyLines:  The only API lines to install, by apiVersion, such as `[\"v2\"]`. A line named here still installs only if the crate enables it. Do not set it together with `skipLines`. +ui:advanced
 func (o *CrateComponent) SetOnlyLines(v []string) *CrateComponent {
 	o.Properties.OnlyLines = v
 	return o
@@ -411,7 +411,7 @@ func (o *CrateComponent) HasSkipLines() bool {
 }
 
 // SetSkipLines gets a reference to the given []string and assigns it to the skipLines field.
-// SkipLines:  API lines to leave out, by apiVersion. Every other line is left to the crate. Do not set it together with `onlyLines`.
+// SkipLines:  API lines to leave out, by apiVersion. Every other line is left to the crate. Do not set it together with `onlyLines`. +ui:advanced
 func (o *CrateComponent) SetSkipLines(v []string) *CrateComponent {
 	o.Properties.SkipLines = v
 	return o
