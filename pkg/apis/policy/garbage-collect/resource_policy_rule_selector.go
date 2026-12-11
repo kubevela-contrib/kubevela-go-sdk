@@ -25,13 +25,13 @@ type ResourcePolicyRuleSelector struct {
 	ComponentNames []string `json:"componentNames,omitempty"`
 	// Select resources by component types
 	ComponentTypes []string `json:"componentTypes,omitempty"`
-	// Select resources by oamTypes (COMPONENT or TRAIT)
+	// Select resources by oamTypes (COMPONENT or TRAIT) +ui:advanced
 	OamTypes []string `json:"oamTypes,omitempty"`
 	// Select resources by their names
 	ResourceNames []string `json:"resourceNames,omitempty"`
 	// Select resources by resource types (like Deployment)
 	ResourceTypes []string `json:"resourceTypes,omitempty"`
-	// Select resources by trait types
+	// Select resources by trait types +ui:advanced
 	TraitTypes []string `json:"traitTypes,omitempty"`
 }
 
@@ -180,7 +180,7 @@ func (o *ResourcePolicyRuleSelector) HasOamTypes() bool {
 }
 
 // SetOamTypes gets a reference to the given []string and assigns it to the oamTypes field.
-// OamTypes:  Select resources by oamTypes (COMPONENT or TRAIT)
+// OamTypes:  Select resources by oamTypes (COMPONENT or TRAIT) +ui:advanced
 func (o *ResourcePolicyRuleSelector) SetOamTypes(v []string) *ResourcePolicyRuleSelector {
 	o.OamTypes = v
 	return o
@@ -282,7 +282,7 @@ func (o *ResourcePolicyRuleSelector) HasTraitTypes() bool {
 }
 
 // SetTraitTypes gets a reference to the given []string and assigns it to the traitTypes field.
-// TraitTypes:  Select resources by trait types
+// TraitTypes:  Select resources by trait types +ui:advanced
 func (o *ResourcePolicyRuleSelector) SetTraitTypes(v []string) *ResourcePolicyRuleSelector {
 	o.TraitTypes = v
 	return o

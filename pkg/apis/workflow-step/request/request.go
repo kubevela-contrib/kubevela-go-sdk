@@ -29,11 +29,11 @@ var _ utils.MappedNullable = &RequestSpec{}
 type RequestSpec struct {
 	Body   map[string]interface{} `json:"body,omitempty"`
 	Header map[string]string      `json:"header,omitempty"`
-	// Headers whose values are sourced from Kubernetes Secrets
+	// Headers whose values are sourced from Kubernetes Secrets in the Application's namespace
 	HeadersFromSecret []HeadersFromSecret `json:"headersFromSecret,omitempty"`
 	Method            *string             `json:"method"`
 	Ratelimiter       *Ratelimiter        `json:"ratelimiter,omitempty"`
-	// The timeout of this request (Go duration string, e.g. \"30s\", \"2m\", \"500ms\"). Defaults to 3s when omitted; must be greater than 0 and at most the controller's maximum, 60s by default. Invalid values fail when the step runs.
+	// The timeout of this request (Go duration string, e.g. \"30s\", \"2m\", \"500ms\"). Defaults to 3s when omitted; must be greater than 0 and at most the controller's maximum, 60s by default. Invalid values fail when the step runs. +ui:advanced
 	Timeout *string `json:"timeout,omitempty"`
 	Url     *string `json:"url"`
 }
@@ -198,7 +198,7 @@ func (o *RequestWorkflowStep) HasHeadersFromSecret() bool {
 }
 
 // SetHeadersFromSecret gets a reference to the given []HeadersFromSecret and assigns it to the headersFromSecret field.
-// HeadersFromSecret:  Headers whose values are sourced from Kubernetes Secrets
+// HeadersFromSecret:  Headers whose values are sourced from Kubernetes Secrets in the Application's namespace
 func (o *RequestWorkflowStep) SetHeadersFromSecret(v []HeadersFromSecret) *RequestWorkflowStep {
 	o.Properties.HeadersFromSecret = v
 	return o
@@ -291,7 +291,7 @@ func (o *RequestWorkflowStep) HasTimeout() bool {
 }
 
 // SetTimeout gets a reference to the given string and assigns it to the timeout field.
-// Timeout:  The timeout of this request (Go duration string, e.g. \"30s\", \"2m\", \"500ms\"). Defaults to 3s when omitted; must be greater than 0 and at most the controller's maximum, 60s by default. Invalid values fail when the step runs.
+// Timeout:  The timeout of this request (Go duration string, e.g. \"30s\", \"2m\", \"500ms\"). Defaults to 3s when omitted; must be greater than 0 and at most the controller's maximum, 60s by default. Invalid values fail when the step runs. +ui:advanced
 func (o *RequestWorkflowStep) SetTimeout(v string) *RequestWorkflowStep {
 	o.Properties.Timeout = &v
 	return o

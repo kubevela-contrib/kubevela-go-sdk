@@ -21,18 +21,19 @@ var _ utils.MappedNullable = &Options{}
 
 // Options struct for Options
 type Options struct {
-	Atomic          *bool   `json:"atomic,omitempty"`
-	Cache           *Cache  `json:"cache,omitempty"`
-	CleanupOnFail   *bool   `json:"cleanupOnFail,omitempty"`
-	CreateNamespace *bool   `json:"createNamespace,omitempty"`
-	Force           *bool   `json:"force,omitempty"`
-	IncludeCRDs     *bool   `json:"includeCRDs,omitempty"`
-	MaxHistory      *int32  `json:"maxHistory,omitempty"`
-	RecreatePods    *bool   `json:"recreatePods,omitempty"`
-	SkipHooks       *bool   `json:"skipHooks,omitempty"`
-	SkipTests       *bool   `json:"skipTests,omitempty"`
-	Timeout         *string `json:"timeout,omitempty"`
-	Wait            *bool   `json:"wait,omitempty"`
+	Atomic          *bool       `json:"atomic,omitempty"`
+	Cache           *Cache      `json:"cache,omitempty"`
+	CleanupOnFail   *bool       `json:"cleanupOnFail,omitempty"`
+	CreateNamespace *bool       `json:"createNamespace,omitempty"`
+	Force           *bool       `json:"force,omitempty"`
+	IncludeCRDs     *bool       `json:"includeCRDs,omitempty"`
+	MaxHistory      *int32      `json:"maxHistory,omitempty"`
+	PostRender      *PostRender `json:"postRender,omitempty"`
+	RecreatePods    *bool       `json:"recreatePods,omitempty"`
+	SkipHooks       *bool       `json:"skipHooks,omitempty"`
+	SkipTests       *bool       `json:"skipTests,omitempty"`
+	Timeout         *string     `json:"timeout,omitempty"`
+	Wait            *bool       `json:"wait,omitempty"`
 }
 
 // NewOptionsWith instantiates a new Options object
@@ -127,6 +128,11 @@ func (o *Options) Validate() error {
 	// validate all nested properties
 	if o.Cache != nil {
 		if err := o.Cache.Validate(); err != nil {
+			return err
+		}
+	}
+	if o.PostRender != nil {
+		if err := o.PostRender.Validate(); err != nil {
 			return err
 		}
 	}
@@ -371,6 +377,40 @@ func (o *Options) SetMaxHistory(v int32) *Options {
 	return o
 }
 
+// GetPostRender returns the PostRender field value if set, zero value otherwise.
+func (o *Options) GetPostRender() PostRender {
+	if o == nil || utils.IsNil(o.PostRender) {
+		var ret PostRender
+		return ret
+	}
+	return *o.PostRender
+}
+
+// GetPostRenderOk returns a tuple with the PostRender field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Options) GetPostRenderOk() (*PostRender, bool) {
+	if o == nil || utils.IsNil(o.PostRender) {
+		return nil, false
+	}
+	return o.PostRender, true
+}
+
+// HasPostRender returns a boolean if a field has been set.
+func (o *Options) HasPostRender() bool {
+	if o != nil && !utils.IsNil(o.PostRender) {
+		return true
+	}
+
+	return false
+}
+
+// SetPostRender gets a reference to the given PostRender and assigns it to the postRender field.
+// PostRender:
+func (o *Options) SetPostRender(v PostRender) *Options {
+	o.PostRender = &v
+	return o
+}
+
 // GetRecreatePods returns the RecreatePods field value if set, zero value otherwise.
 func (o *Options) GetRecreatePods() bool {
 	if o == nil || utils.IsNil(o.RecreatePods) {
@@ -571,6 +611,9 @@ func (o Options) ToMap() (map[string]interface{}, error) {
 	}
 	if !utils.IsNil(o.MaxHistory) {
 		toSerialize["maxHistory"] = o.MaxHistory
+	}
+	if !utils.IsNil(o.PostRender) {
+		toSerialize["postRender"] = o.PostRender
 	}
 	if !utils.IsNil(o.RecreatePods) {
 		toSerialize["recreatePods"] = o.RecreatePods

@@ -23,15 +23,15 @@ var _ utils.MappedNullable = &Constraints{}
 // Constraints struct for Constraints
 type Constraints struct {
 	LabelSelector *LabSelector `json:"labelSelector"`
-	// A list of pod label keys to select the pods over which spreading will be calculated
+	// A list of pod label keys to select the pods over which spreading will be calculated +ui:advanced
 	MatchLabelKeys []string `json:"matchLabelKeys,omitempty"`
 	// Describe the degree to which Pods may be unevenly distributed
 	MaxSkew *int32 `json:"maxSkew"`
-	// Indicate a minimum number of eligible domains
+	// Indicate a minimum number of eligible domains +ui:advanced
 	MinDomains *int32 `json:"minDomains,omitempty"`
-	// Indicate how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew
+	// Indicate how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew +ui:advanced
 	NodeAffinityPolicy *string `json:"nodeAffinityPolicy,omitempty"`
-	// Indicate how we will treat node taints when calculating pod topology spread skew
+	// Indicate how we will treat node taints when calculating pod topology spread skew +ui:advanced
 	NodeTaintsPolicy *string `json:"nodeTaintsPolicy,omitempty"`
 	// Specify the key of node labels
 	TopologyKey *string `json:"topologyKey"`
@@ -172,7 +172,7 @@ func (o *Constraints) HasMatchLabelKeys() bool {
 }
 
 // SetMatchLabelKeys gets a reference to the given []string and assigns it to the matchLabelKeys field.
-// MatchLabelKeys:  A list of pod label keys to select the pods over which spreading will be calculated
+// MatchLabelKeys:  A list of pod label keys to select the pods over which spreading will be calculated +ui:advanced
 func (o *Constraints) SetMatchLabelKeys(v []string) *Constraints {
 	o.MatchLabelKeys = v
 	return o
@@ -231,7 +231,7 @@ func (o *Constraints) HasMinDomains() bool {
 }
 
 // SetMinDomains gets a reference to the given int32 and assigns it to the minDomains field.
-// MinDomains:  Indicate a minimum number of eligible domains
+// MinDomains:  Indicate a minimum number of eligible domains +ui:advanced
 func (o *Constraints) SetMinDomains(v int32) *Constraints {
 	o.MinDomains = &v
 	return o
@@ -265,7 +265,7 @@ func (o *Constraints) HasNodeAffinityPolicy() bool {
 }
 
 // SetNodeAffinityPolicy gets a reference to the given string and assigns it to the nodeAffinityPolicy field.
-// NodeAffinityPolicy:  Indicate how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew
+// NodeAffinityPolicy:  Indicate how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew +ui:advanced
 func (o *Constraints) SetNodeAffinityPolicy(v string) *Constraints {
 	o.NodeAffinityPolicy = &v
 	return o
@@ -299,7 +299,7 @@ func (o *Constraints) HasNodeTaintsPolicy() bool {
 }
 
 // SetNodeTaintsPolicy gets a reference to the given string and assigns it to the nodeTaintsPolicy field.
-// NodeTaintsPolicy:  Indicate how we will treat node taints when calculating pod topology spread skew
+// NodeTaintsPolicy:  Indicate how we will treat node taints when calculating pod topology spread skew +ui:advanced
 func (o *Constraints) SetNodeTaintsPolicy(v string) *Constraints {
 	o.NodeTaintsPolicy = &v
 	return o

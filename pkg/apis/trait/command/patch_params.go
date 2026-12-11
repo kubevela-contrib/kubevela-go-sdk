@@ -22,7 +22,7 @@ var _ utils.MappedNullable = &PatchParams{}
 
 // PatchParams struct for PatchParams
 type PatchParams struct {
-	// Specify the args to add in the target container, existing args will be kept, cannot be used with `args`
+	// Specify the args to add in the target container, existing args will be kept, cannot be used with `args` +ui:advanced
 	AddArgs []string `json:"addArgs"`
 	// Specify the args to use in the target container, if set, it will override existing args
 	Args []string `json:"args"`
@@ -30,7 +30,7 @@ type PatchParams struct {
 	Command []string `json:"command"`
 	// Specify the name of the target container, if not set, use the component name
 	ContainerName *string `json:"containerName"`
-	// Specify the existing args to delete in the target container, cannot be used with `args`
+	// Specify the existing args to delete in the target container, cannot be used with `args` +ui:advanced
 	DelArgs []string `json:"delArgs"`
 }
 

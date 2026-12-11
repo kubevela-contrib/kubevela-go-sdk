@@ -27,11 +27,11 @@ var _ utils.MappedNullable = &ApplyTerraformConfigSpec{}
 
 // ApplyTerraformConfigSpec struct for ApplyTerraformConfigSpec
 type ApplyTerraformConfigSpec struct {
-	// whether to delete resource
+	// whether to delete resource +ui:advanced
 	DeleteResource *bool `json:"deleteResource"`
-	// forceDelete will force delete Configuration no matter which state it is or whether it has provisioned some resources
+	// forceDelete will force delete Configuration no matter which state it is or whether it has provisioned some resources +ui:advanced
 	ForceDelete *bool `json:"forceDelete"`
-	// the envs for job
+	// the envs for job +ui:advanced
 	JobEnv      map[string]interface{} `json:"jobEnv,omitempty"`
 	ProviderRef *ProviderRef           `json:"providerRef,omitempty"`
 	// region is cloud provider's region. It will override the region in the region field of providerRef
@@ -204,7 +204,7 @@ func (o *ApplyTerraformConfigWorkflowStep) HasJobEnv() bool {
 }
 
 // SetJobEnv gets a reference to the given map[string]interface{} and assigns it to the jobEnv field.
-// JobEnv:  the envs for job
+// JobEnv:  the envs for job +ui:advanced
 func (o *ApplyTerraformConfigWorkflowStep) SetJobEnv(v map[string]interface{}) *ApplyTerraformConfigWorkflowStep {
 	o.Properties.JobEnv = v
 	return o

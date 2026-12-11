@@ -29,7 +29,7 @@ var _ utils.MappedNullable = &TaskSpec{}
 
 // TaskSpec struct for TaskSpec
 type TaskSpec struct {
-	// Specify the annotations in the workload
+	// Specify the annotations in the workload +ui:advanced
 	Annotations map[string]string `json:"annotations,omitempty"`
 	// Commands to run in the container
 	Cmd []string `json:"cmd,omitempty"`
@@ -41,11 +41,11 @@ type TaskSpec struct {
 	Env []Env `json:"env,omitempty"`
 	// Which image would you like to use for your service +short=i
 	Image *string `json:"image"`
-	// Specify image pull policy for your service
+	// Specify image pull policy for your service +ui:advanced
 	ImagePullPolicy *string `json:"imagePullPolicy,omitempty"`
-	// Specify image pull secrets for your service
+	// Specify image pull secrets for your service +ui:advanced
 	ImagePullSecrets []string `json:"imagePullSecrets,omitempty"`
-	// Specify the labels in the workload
+	// Specify the labels in the workload +ui:advanced
 	Labels        map[string]string `json:"labels,omitempty"`
 	LivenessProbe *HealthProbe      `json:"livenessProbe,omitempty"`
 	// Specifies the attributes of the memory resource required for the container.
@@ -166,7 +166,7 @@ func (o *TaskComponent) HasAnnotations() bool {
 }
 
 // SetAnnotations gets a reference to the given map[string]string and assigns it to the annotations field.
-// Annotations:  Specify the annotations in the workload
+// Annotations:  Specify the annotations in the workload +ui:advanced
 func (o *TaskComponent) SetAnnotations(v map[string]string) *TaskComponent {
 	o.Properties.Annotations = v
 	return o
@@ -352,7 +352,7 @@ func (o *TaskComponent) HasImagePullPolicy() bool {
 }
 
 // SetImagePullPolicy gets a reference to the given string and assigns it to the imagePullPolicy field.
-// ImagePullPolicy:  Specify image pull policy for your service
+// ImagePullPolicy:  Specify image pull policy for your service +ui:advanced
 func (o *TaskComponent) SetImagePullPolicy(v string) *TaskComponent {
 	o.Properties.ImagePullPolicy = &v
 	return o
@@ -386,7 +386,7 @@ func (o *TaskComponent) HasImagePullSecrets() bool {
 }
 
 // SetImagePullSecrets gets a reference to the given []string and assigns it to the imagePullSecrets field.
-// ImagePullSecrets:  Specify image pull secrets for your service
+// ImagePullSecrets:  Specify image pull secrets for your service +ui:advanced
 func (o *TaskComponent) SetImagePullSecrets(v []string) *TaskComponent {
 	o.Properties.ImagePullSecrets = v
 	return o
@@ -420,7 +420,7 @@ func (o *TaskComponent) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given map[string]string and assigns it to the labels field.
-// Labels:  Specify the labels in the workload
+// Labels:  Specify the labels in the workload +ui:advanced
 func (o *TaskComponent) SetLabels(v map[string]string) *TaskComponent {
 	o.Properties.Labels = v
 	return o

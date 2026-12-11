@@ -29,11 +29,11 @@ var _ utils.MappedNullable = &CronTaskSpec{}
 
 // CronTaskSpec struct for CronTaskSpec
 type CronTaskSpec struct {
-	// The duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it
+	// The duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it +ui:advanced
 	ActiveDeadlineSeconds *int32 `json:"activeDeadlineSeconds,omitempty"`
-	// Specify the annotations in the workload
+	// Specify the annotations in the workload +ui:advanced
 	Annotations map[string]string `json:"annotations,omitempty"`
-	// The number of retries before marking this job failed
+	// The number of retries before marking this job failed +ui:advanced
 	BackoffLimit *int32 `json:"backoffLimit"`
 	// Commands to run in the container
 	Cmd []string `json:"cmd,omitempty"`
@@ -45,17 +45,17 @@ type CronTaskSpec struct {
 	Cpu *string `json:"cpu,omitempty"`
 	// Define arguments by using environment variables
 	Env []Env `json:"env,omitempty"`
-	// The number of failed finished jobs to retain
+	// The number of failed finished jobs to retain +ui:advanced
 	FailedJobsHistoryLimit *int32 `json:"failedJobsHistoryLimit"`
-	// An optional list of hosts and IPs that will be injected into the pod's hosts file
+	// An optional list of hosts and IPs that will be injected into the pod's hosts file +ui:advanced
 	HostAliases []HostAliases `json:"hostAliases,omitempty"`
 	// Which image would you like to use for your service +short=i
 	Image *string `json:"image"`
-	// Specify image pull policy for your service
+	// Specify image pull policy for your service +ui:advanced
 	ImagePullPolicy *string `json:"imagePullPolicy,omitempty"`
-	// Specify image pull secrets for your service
+	// Specify image pull secrets for your service +ui:advanced
 	ImagePullSecrets []string `json:"imagePullSecrets,omitempty"`
-	// Specify the labels in the workload
+	// Specify the labels in the workload +ui:advanced
 	Labels        map[string]string `json:"labels,omitempty"`
 	LivenessProbe *HealthProbe      `json:"livenessProbe,omitempty"`
 	// Specifies the attributes of the memory resource required for the container.
@@ -65,16 +65,16 @@ type CronTaskSpec struct {
 	Restart *string `json:"restart"`
 	// Specify the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron
 	Schedule *string `json:"schedule"`
-	// Specify deadline in seconds for starting the job if it misses scheduled
+	// Specify deadline in seconds for starting the job if it misses scheduled +ui:advanced
 	StartingDeadlineSeconds *int32 `json:"startingDeadlineSeconds,omitempty"`
-	// The number of successful finished jobs to retain
+	// The number of successful finished jobs to retain +ui:advanced
 	SuccessfulJobsHistoryLimit *int32 `json:"successfulJobsHistoryLimit"`
 	// suspend subsequent executions
 	Suspend *bool `json:"suspend"`
-	// Limits the lifetime of a Job that has finished
+	// Limits the lifetime of a Job that has finished +ui:advanced
 	TtlSecondsAfterFinished *int32        `json:"ttlSecondsAfterFinished,omitempty"`
 	VolumeMounts            *VolumeMounts `json:"volumeMounts,omitempty"`
-	// Deprecated field, use volumeMounts instead.
+	// Deprecated field, use volumeMounts instead. +ui:advanced
 	Volumes []Volumes `json:"volumes,omitempty"`
 }
 
@@ -226,7 +226,7 @@ func (o *CronTaskComponent) HasActiveDeadlineSeconds() bool {
 }
 
 // SetActiveDeadlineSeconds gets a reference to the given int32 and assigns it to the activeDeadlineSeconds field.
-// ActiveDeadlineSeconds:  The duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it
+// ActiveDeadlineSeconds:  The duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it +ui:advanced
 func (o *CronTaskComponent) SetActiveDeadlineSeconds(v int32) *CronTaskComponent {
 	o.Properties.ActiveDeadlineSeconds = &v
 	return o
@@ -260,7 +260,7 @@ func (o *CronTaskComponent) HasAnnotations() bool {
 }
 
 // SetAnnotations gets a reference to the given map[string]string and assigns it to the annotations field.
-// Annotations:  Specify the annotations in the workload
+// Annotations:  Specify the annotations in the workload +ui:advanced
 func (o *CronTaskComponent) SetAnnotations(v map[string]string) *CronTaskComponent {
 	o.Properties.Annotations = v
 	return o
@@ -496,7 +496,7 @@ func (o *CronTaskComponent) HasHostAliases() bool {
 }
 
 // SetHostAliases gets a reference to the given []HostAliases and assigns it to the hostAliases field.
-// HostAliases:  An optional list of hosts and IPs that will be injected into the pod's hosts file
+// HostAliases:  An optional list of hosts and IPs that will be injected into the pod's hosts file +ui:advanced
 func (o *CronTaskComponent) SetHostAliases(v []HostAliases) *CronTaskComponent {
 	o.Properties.HostAliases = v
 	return o
@@ -555,7 +555,7 @@ func (o *CronTaskComponent) HasImagePullPolicy() bool {
 }
 
 // SetImagePullPolicy gets a reference to the given string and assigns it to the imagePullPolicy field.
-// ImagePullPolicy:  Specify image pull policy for your service
+// ImagePullPolicy:  Specify image pull policy for your service +ui:advanced
 func (o *CronTaskComponent) SetImagePullPolicy(v string) *CronTaskComponent {
 	o.Properties.ImagePullPolicy = &v
 	return o
@@ -589,7 +589,7 @@ func (o *CronTaskComponent) HasImagePullSecrets() bool {
 }
 
 // SetImagePullSecrets gets a reference to the given []string and assigns it to the imagePullSecrets field.
-// ImagePullSecrets:  Specify image pull secrets for your service
+// ImagePullSecrets:  Specify image pull secrets for your service +ui:advanced
 func (o *CronTaskComponent) SetImagePullSecrets(v []string) *CronTaskComponent {
 	o.Properties.ImagePullSecrets = v
 	return o
@@ -623,7 +623,7 @@ func (o *CronTaskComponent) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given map[string]string and assigns it to the labels field.
-// Labels:  Specify the labels in the workload
+// Labels:  Specify the labels in the workload +ui:advanced
 func (o *CronTaskComponent) SetLabels(v map[string]string) *CronTaskComponent {
 	o.Properties.Labels = v
 	return o
@@ -809,7 +809,7 @@ func (o *CronTaskComponent) HasStartingDeadlineSeconds() bool {
 }
 
 // SetStartingDeadlineSeconds gets a reference to the given int32 and assigns it to the startingDeadlineSeconds field.
-// StartingDeadlineSeconds:  Specify deadline in seconds for starting the job if it misses scheduled
+// StartingDeadlineSeconds:  Specify deadline in seconds for starting the job if it misses scheduled +ui:advanced
 func (o *CronTaskComponent) SetStartingDeadlineSeconds(v int32) *CronTaskComponent {
 	o.Properties.StartingDeadlineSeconds = &v
 	return o
@@ -893,7 +893,7 @@ func (o *CronTaskComponent) HasTtlSecondsAfterFinished() bool {
 }
 
 // SetTtlSecondsAfterFinished gets a reference to the given int32 and assigns it to the ttlSecondsAfterFinished field.
-// TtlSecondsAfterFinished:  Limits the lifetime of a Job that has finished
+// TtlSecondsAfterFinished:  Limits the lifetime of a Job that has finished +ui:advanced
 func (o *CronTaskComponent) SetTtlSecondsAfterFinished(v int32) *CronTaskComponent {
 	o.Properties.TtlSecondsAfterFinished = &v
 	return o
@@ -961,7 +961,7 @@ func (o *CronTaskComponent) HasVolumes() bool {
 }
 
 // SetVolumes gets a reference to the given []Volumes and assigns it to the volumes field.
-// Volumes:  Deprecated field, use volumeMounts instead.
+// Volumes:  Deprecated field, use volumeMounts instead. +ui:advanced
 func (o *CronTaskComponent) SetVolumes(v []Volumes) *CronTaskComponent {
 	o.Properties.Volumes = v
 	return o

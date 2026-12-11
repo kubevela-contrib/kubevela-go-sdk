@@ -23,17 +23,17 @@ var _ utils.MappedNullable = &HealthProbe{}
 // HealthProbe struct for HealthProbe
 type HealthProbe struct {
 	Exec *Exec `json:"exec,omitempty"`
-	// Number of consecutive failures required to determine the container is not alive (liveness probe) or not ready (readiness probe).
+	// Number of consecutive failures required to determine the container is not alive (liveness probe) or not ready (readiness probe). +ui:advanced
 	FailureThreshold *int32   `json:"failureThreshold"`
 	HttpGet          *HttpGet `json:"httpGet,omitempty"`
-	// Number of seconds after the container is started before the first probe is initiated.
+	// Number of seconds after the container is started before the first probe is initiated. +ui:advanced
 	InitialDelaySeconds *int32 `json:"initialDelaySeconds"`
-	// How often, in seconds, to execute the probe.
+	// How often, in seconds, to execute the probe. +ui:advanced
 	PeriodSeconds *int32 `json:"periodSeconds"`
-	// Minimum consecutive successes for the probe to be considered successful after having failed.
+	// Minimum consecutive successes for the probe to be considered successful after having failed. +ui:advanced
 	SuccessThreshold *int32     `json:"successThreshold"`
 	TcpSocket        *TcpSocket `json:"tcpSocket,omitempty"`
-	// Number of seconds after which the probe times out.
+	// Number of seconds after which the probe times out. +ui:advanced
 	TimeoutSeconds *int32 `json:"timeoutSeconds"`
 }
 
