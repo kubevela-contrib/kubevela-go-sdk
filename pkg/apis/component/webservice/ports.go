@@ -22,17 +22,17 @@ var _ utils.MappedNullable = &Ports{}
 
 // Ports struct for Ports
 type Ports struct {
-	// Number of container port to connect to, defaults to port +ui:advanced
+	// Number of container port to connect to, defaults to port
 	ContainerPort *int32 `json:"containerPort,omitempty"`
 	// Specify if the port should be exposed
 	Expose *bool `json:"expose"`
 	// Name of the port
 	Name *string `json:"name,omitempty"`
-	// exposed node port. Only Valid when exposeType is NodePort +ui:advanced
+	// exposed node port. Only Valid when exposeType is NodePort
 	NodePort *int32 `json:"nodePort,omitempty"`
 	// Number of port to expose on the pod's IP address
 	Port *int32 `json:"port"`
-	// Protocol for port. Must be UDP, TCP, or SCTP +ui:advanced
+	// Protocol for port. Must be UDP, TCP, or SCTP
 	Protocol *string `json:"protocol"`
 }
 
@@ -129,7 +129,7 @@ func (o *Ports) HasContainerPort() bool {
 }
 
 // SetContainerPort gets a reference to the given int32 and assigns it to the containerPort field.
-// ContainerPort:  Number of container port to connect to, defaults to port +ui:advanced
+// ContainerPort:  Number of container port to connect to, defaults to port
 func (o *Ports) SetContainerPort(v int32) *Ports {
 	o.ContainerPort = &v
 	return o
@@ -222,7 +222,7 @@ func (o *Ports) HasNodePort() bool {
 }
 
 // SetNodePort gets a reference to the given int32 and assigns it to the nodePort field.
-// NodePort:  exposed node port. Only Valid when exposeType is NodePort +ui:advanced
+// NodePort:  exposed node port. Only Valid when exposeType is NodePort
 func (o *Ports) SetNodePort(v int32) *Ports {
 	o.NodePort = &v
 	return o

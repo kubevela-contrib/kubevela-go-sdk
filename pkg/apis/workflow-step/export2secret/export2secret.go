@@ -27,7 +27,7 @@ var _ utils.MappedNullable = &Export2secretSpec{}
 
 // Export2secretSpec struct for Export2secretSpec
 type Export2secretSpec struct {
-	// Specify the cluster of the secret +ui:advanced
+	// Specify the cluster of the secret
 	Cluster *string `json:"cluster"`
 	// Specify the data of secret
 	Data           map[string]interface{} `json:"data"`
@@ -38,7 +38,7 @@ type Export2secretSpec struct {
 	Namespace *string `json:"namespace,omitempty"`
 	// Specify the name of the secret
 	SecretName *string `json:"secretName"`
-	// Specify the type of the secret +ui:advanced
+	// Specify the type of the secret
 	Type *string `json:"type,omitempty"`
 }
 
@@ -312,7 +312,7 @@ func (o *Export2secretWorkflowStep) HasType() bool {
 }
 
 // SetType gets a reference to the given string and assigns it to the type_ field.
-// Type:  Specify the type of the secret +ui:advanced
+// Type:  Specify the type of the secret
 func (o *Export2secretWorkflowStep) SetType(v string) *Export2secretWorkflowStep {
 	o.Properties.Type = &v
 	return o

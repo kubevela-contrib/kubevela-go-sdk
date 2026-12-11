@@ -37,9 +37,9 @@ type CollectServiceEndpointsSpec struct {
 	Outer *bool `json:"outer,omitempty"`
 	// Filter the port of the endpoints
 	Port *int32 `json:"port,omitempty"`
-	// Filter the port name of the endpoints +ui:advanced
+	// Filter the port name of the endpoints
 	PortName *string `json:"portName,omitempty"`
-	// The protocal of endpoint url +ui:advanced
+	// The protocal of endpoint url
 	Protocal *string `json:"protocal"`
 }
 
@@ -286,7 +286,7 @@ func (o *CollectServiceEndpointsWorkflowStep) HasPortName() bool {
 }
 
 // SetPortName gets a reference to the given string and assigns it to the portName field.
-// PortName:  Filter the port name of the endpoints +ui:advanced
+// PortName:  Filter the port name of the endpoints
 func (o *CollectServiceEndpointsWorkflowStep) SetPortName(v string) *CollectServiceEndpointsWorkflowStep {
 	o.Properties.PortName = &v
 	return o

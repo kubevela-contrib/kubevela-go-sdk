@@ -39,11 +39,11 @@ type InitContainerSpec struct {
 	ExtraVolumeMounts []ExtraVolumeMounts `json:"extraVolumeMounts"`
 	// Specify the image of init container
 	Image *string `json:"image"`
-	// Specify image pull policy for your service +ui:advanced
+	// Specify image pull policy for your service
 	ImagePullPolicy *string `json:"imagePullPolicy"`
 	// Specify the mount path of init container
 	InitMountPath *string `json:"initMountPath"`
-	// Specify the mount name of shared volume +ui:advanced
+	// Specify the mount name of shared volume
 	MountName *string `json:"mountName"`
 	// Specify the name of init container
 	Name *string `json:"name"`

@@ -24,9 +24,9 @@ var _ utils.MappedNullable = &Privileges{}
 type Privileges struct {
 	// Specify the apiGroups of the resource
 	ApiGroups []string `json:"apiGroups,omitempty"`
-	// Specify the resource url to be allowed +ui:advanced
+	// Specify the resource url to be allowed
 	NonResourceURLs []string `json:"nonResourceURLs,omitempty"`
-	// Specify the resourceNames to be allowed +ui:advanced
+	// Specify the resourceNames to be allowed
 	ResourceNames []string `json:"resourceNames,omitempty"`
 	// Specify the resources to be allowed
 	Resources []string `json:"resources,omitempty"`
@@ -157,7 +157,7 @@ func (o *Privileges) HasNonResourceURLs() bool {
 }
 
 // SetNonResourceURLs gets a reference to the given []string and assigns it to the nonResourceURLs field.
-// NonResourceURLs:  Specify the resource url to be allowed +ui:advanced
+// NonResourceURLs:  Specify the resource url to be allowed
 func (o *Privileges) SetNonResourceURLs(v []string) *Privileges {
 	o.NonResourceURLs = v
 	return o
@@ -191,7 +191,7 @@ func (o *Privileges) HasResourceNames() bool {
 }
 
 // SetResourceNames gets a reference to the given []string and assigns it to the resourceNames field.
-// ResourceNames:  Specify the resourceNames to be allowed +ui:advanced
+// ResourceNames:  Specify the resourceNames to be allowed
 func (o *Privileges) SetResourceNames(v []string) *Privileges {
 	o.ResourceNames = v
 	return o
