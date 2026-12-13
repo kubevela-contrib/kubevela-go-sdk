@@ -20,7 +20,7 @@ import (
 // checks if the SeccompProfile type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &SeccompProfile{}
 
-// SeccompProfile Specify the seccomp profile for the pod +ui:advanced
+// SeccompProfile Specify the seccomp profile for the pod
 type SeccompProfile struct {
 	LocalhostProfile *string `json:"localhostProfile,omitempty"`
 	Type             *string `json:"type"`

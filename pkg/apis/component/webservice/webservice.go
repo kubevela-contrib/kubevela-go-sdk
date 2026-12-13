@@ -30,7 +30,7 @@ var _ utils.MappedNullable = &WebserviceSpec{}
 // WebserviceSpec struct for WebserviceSpec
 type WebserviceSpec struct {
 	AddRevisionLabel *bool `json:"addRevisionLabel"`
-	// Specify the annotations in the workload +ui:advanced
+	// Specify the annotations in the workload
 	Annotations map[string]string `json:"annotations,omitempty"`
 	// Arguments to the entrypoint
 	Args []string `json:"args,omitempty"`
@@ -41,15 +41,15 @@ type WebserviceSpec struct {
 	// Define arguments by using environment variables
 	Env        []Env   `json:"env,omitempty"`
 	ExposeType *string `json:"exposeType"`
-	// Specify the hostAliases to add +ui:advanced
+	// Specify the hostAliases to add
 	HostAliases []HostAliases `json:"hostAliases,omitempty"`
 	// Which image would you like to use for your service +short=i
 	Image *string `json:"image"`
-	// Specify image pull policy for your service +ui:advanced
+	// Specify image pull policy for your service
 	ImagePullPolicy *string `json:"imagePullPolicy,omitempty"`
-	// Specify image pull secrets for your service +ui:advanced
+	// Specify image pull secrets for your service
 	ImagePullSecrets []string `json:"imagePullSecrets,omitempty"`
-	// Specify the labels in the workload +ui:advanced
+	// Specify the labels in the workload
 	Labels        map[string]string `json:"labels,omitempty"`
 	Limit         *Limit            `json:"limit,omitempty"`
 	LivenessProbe *HealthProbe      `json:"livenessProbe,omitempty"`
@@ -60,7 +60,7 @@ type WebserviceSpec struct {
 	Ports          []Ports       `json:"ports,omitempty"`
 	ReadinessProbe *HealthProbe  `json:"readinessProbe,omitempty"`
 	VolumeMounts   *VolumeMounts `json:"volumeMounts,omitempty"`
-	// Deprecated field, use volumeMounts instead. +ui:advanced
+	// Deprecated field, use volumeMounts instead.
 	Volumes []Volumes `json:"volumes,omitempty"`
 }
 
@@ -208,7 +208,7 @@ func (o *WebserviceComponent) HasAnnotations() bool {
 }
 
 // SetAnnotations gets a reference to the given map[string]string and assigns it to the annotations field.
-// Annotations:  Specify the annotations in the workload +ui:advanced
+// Annotations:  Specify the annotations in the workload
 func (o *WebserviceComponent) SetAnnotations(v map[string]string) *WebserviceComponent {
 	o.Properties.Annotations = v
 	return o
@@ -403,7 +403,7 @@ func (o *WebserviceComponent) HasHostAliases() bool {
 }
 
 // SetHostAliases gets a reference to the given []HostAliases and assigns it to the hostAliases field.
-// HostAliases:  Specify the hostAliases to add +ui:advanced
+// HostAliases:  Specify the hostAliases to add
 func (o *WebserviceComponent) SetHostAliases(v []HostAliases) *WebserviceComponent {
 	o.Properties.HostAliases = v
 	return o
@@ -462,7 +462,7 @@ func (o *WebserviceComponent) HasImagePullPolicy() bool {
 }
 
 // SetImagePullPolicy gets a reference to the given string and assigns it to the imagePullPolicy field.
-// ImagePullPolicy:  Specify image pull policy for your service +ui:advanced
+// ImagePullPolicy:  Specify image pull policy for your service
 func (o *WebserviceComponent) SetImagePullPolicy(v string) *WebserviceComponent {
 	o.Properties.ImagePullPolicy = &v
 	return o
@@ -496,7 +496,7 @@ func (o *WebserviceComponent) HasImagePullSecrets() bool {
 }
 
 // SetImagePullSecrets gets a reference to the given []string and assigns it to the imagePullSecrets field.
-// ImagePullSecrets:  Specify image pull secrets for your service +ui:advanced
+// ImagePullSecrets:  Specify image pull secrets for your service
 func (o *WebserviceComponent) SetImagePullSecrets(v []string) *WebserviceComponent {
 	o.Properties.ImagePullSecrets = v
 	return o
@@ -530,7 +530,7 @@ func (o *WebserviceComponent) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given map[string]string and assigns it to the labels field.
-// Labels:  Specify the labels in the workload +ui:advanced
+// Labels:  Specify the labels in the workload
 func (o *WebserviceComponent) SetLabels(v map[string]string) *WebserviceComponent {
 	o.Properties.Labels = v
 	return o
@@ -802,7 +802,7 @@ func (o *WebserviceComponent) HasVolumes() bool {
 }
 
 // SetVolumes gets a reference to the given []Volumes and assigns it to the volumes field.
-// Volumes:  Deprecated field, use volumeMounts instead. +ui:advanced
+// Volumes:  Deprecated field, use volumeMounts instead.
 func (o *WebserviceComponent) SetVolumes(v []Volumes) *WebserviceComponent {
 	o.Properties.Volumes = v
 	return o

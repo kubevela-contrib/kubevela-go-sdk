@@ -35,7 +35,7 @@ type HpaSpec struct {
 	Min *int32 `json:"min"`
 	// Specify custom metrics of pod type
 	PodCustomMetrics []PodCustomMetrics `json:"podCustomMetrics,omitempty"`
-	// Specify the apiVersion of scale target +ui:advanced
+	// Specify the apiVersion of scale target
 	TargetAPIVersion *string `json:"targetAPIVersion"`
 	// Specify the kind of scale target
 	TargetKind *string `json:"targetKind"`

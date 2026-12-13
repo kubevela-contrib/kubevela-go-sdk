@@ -20,7 +20,7 @@ import (
 // checks if the Ratelimiter type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &Ratelimiter{}
 
-// Ratelimiter The rate limiter of the request +ui:advanced
+// Ratelimiter The rate limiter of the request
 type Ratelimiter struct {
 	// The maximum number of requests allowed within the period. Must be greater than 0.
 	Limit *int32 `json:"limit"`

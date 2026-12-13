@@ -20,7 +20,7 @@ import (
 // checks if the AppArmorProfile type satisfies the MappedNullable interface at compile time
 var _ utils.MappedNullable = &AppArmorProfile{}
 
-// AppArmorProfile Specify the AppArmor profile for the pod +ui:advanced
+// AppArmorProfile Specify the AppArmor profile for the pod
 type AppArmorProfile struct {
 	LocalhostProfile *string `json:"localhostProfile,omitempty"`
 	Type             *string `json:"type"`

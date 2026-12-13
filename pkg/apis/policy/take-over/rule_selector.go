@@ -25,13 +25,13 @@ type RuleSelector struct {
 	ComponentNames []string `json:"componentNames,omitempty"`
 	// Select resources by component types
 	ComponentTypes []string `json:"componentTypes,omitempty"`
-	// Select resources by oamTypes (COMPONENT or TRAIT) +ui:advanced
+	// Select resources by oamTypes (COMPONENT or TRAIT)
 	OamTypes []string `json:"oamTypes,omitempty"`
 	// Select resources by their names
 	ResourceNames []string `json:"resourceNames,omitempty"`
 	// Select resources by resource types (like Deployment)
 	ResourceTypes []string `json:"resourceTypes,omitempty"`
-	// Select resources by trait types +ui:advanced
+	// Select resources by trait types
 	TraitTypes []string `json:"traitTypes,omitempty"`
 }
 
@@ -180,7 +180,7 @@ func (o *RuleSelector) HasOamTypes() bool {
 }
 
 // SetOamTypes gets a reference to the given []string and assigns it to the oamTypes field.
-// OamTypes:  Select resources by oamTypes (COMPONENT or TRAIT) +ui:advanced
+// OamTypes:  Select resources by oamTypes (COMPONENT or TRAIT)
 func (o *RuleSelector) SetOamTypes(v []string) *RuleSelector {
 	o.OamTypes = v
 	return o
@@ -282,7 +282,7 @@ func (o *RuleSelector) HasTraitTypes() bool {
 }
 
 // SetTraitTypes gets a reference to the given []string and assigns it to the traitTypes field.
-// TraitTypes:  Select resources by trait types +ui:advanced
+// TraitTypes:  Select resources by trait types
 func (o *RuleSelector) SetTraitTypes(v []string) *RuleSelector {
 	o.TraitTypes = v
 	return o

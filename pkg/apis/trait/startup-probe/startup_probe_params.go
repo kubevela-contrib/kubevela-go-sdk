@@ -33,12 +33,12 @@ type StartupProbeParams struct {
 	InitialDelaySeconds *int32 `json:"initialDelaySeconds"`
 	// How often, in seconds, to execute the probe. Minimum value is 1.
 	PeriodSeconds *int32 `json:"periodSeconds"`
-	// Minimum consecutive successes for the probe to be considered successful after having failed.  Minimum value is 1. +ui:advanced
+	// Minimum consecutive successes for the probe to be considered successful after having failed.  Minimum value is 1.
 	SuccessThreshold *int32     `json:"successThreshold"`
 	TcpSocket        *TcpSocket `json:"tcpSocket,omitempty"`
-	// Optional duration in seconds the pod needs to terminate gracefully upon probe failure. Set this value longer than the expected cleanup time for your process. +ui:advanced
+	// Optional duration in seconds the pod needs to terminate gracefully upon probe failure. Set this value longer than the expected cleanup time for your process.
 	TerminationGracePeriodSeconds *int32 `json:"terminationGracePeriodSeconds,omitempty"`
-	// Number of seconds after which the probe times out. Minimum value is 1. +ui:advanced
+	// Number of seconds after which the probe times out. Minimum value is 1.
 	TimeoutSeconds *int32 `json:"timeoutSeconds"`
 }
 
@@ -436,7 +436,7 @@ func (o *StartupProbeParams) HasTerminationGracePeriodSeconds() bool {
 }
 
 // SetTerminationGracePeriodSeconds gets a reference to the given int32 and assigns it to the terminationGracePeriodSeconds field.
-// TerminationGracePeriodSeconds:  Optional duration in seconds the pod needs to terminate gracefully upon probe failure. Set this value longer than the expected cleanup time for your process. +ui:advanced
+// TerminationGracePeriodSeconds:  Optional duration in seconds the pod needs to terminate gracefully upon probe failure. Set this value longer than the expected cleanup time for your process.
 func (o *StartupProbeParams) SetTerminationGracePeriodSeconds(v int32) *StartupProbeParams {
 	o.TerminationGracePeriodSeconds = &v
 	return o
